@@ -9,13 +9,10 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --sky:#f0f7ff;
-  --cloud:#ffffff;
   --warm:#e8a840;
-  --warm2:#f5c96a;
   --warm-dark:#c4892a;
   --rail:#b8c8d8;
   --rail-dark:#8fa5b8;
-  --seat:#fff8ee;
   --ink:#2a2218;
   --body:#4a3f30;
   --muted:#8c7e6e;
@@ -28,13 +25,19 @@
 html{scroll-behavior:smooth}
 body{background:var(--sky);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
 
+/* ── LOCK SCREEN ── */
+#lockScreen{position:fixed;inset:0;z-index:99999;background:linear-gradient(175deg,#e8f4ff 0%,#fff8ee 55%,#fef0d0 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}
+#lockScreen .lock-icon{font-size:3rem;margin-bottom:1rem}
+#lockScreen h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--ink);margin-bottom:.4rem}
+#lockScreen p{font-family:'IM Fell English',serif;font-style:italic;color:var(--body);margin-bottom:2rem;opacity:.8}
+#lockScreen input{width:min(280px,80vw);background:#fff;border:2px solid var(--rail);border-radius:12px;color:var(--ink);font-family:'DM Sans',sans-serif;font-size:1.1rem;padding:.75rem 1.2rem;outline:none;text-align:center;letter-spacing:.2em;transition:border-color .25s;margin-bottom:.8rem}
+#lockScreen input:focus{border-color:var(--warm)}
+#lockScreen button{background:var(--warm);border:none;border-radius:12px;color:var(--ink);font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:700;padding:.75rem 2.5rem;cursor:pointer;transition:background .2s}
+#lockScreen button:hover{background:var(--warm-dark);color:#fff}
+#lockScreen .lock-err{color:var(--stamp);font-size:.85rem;margin-top:.5rem;min-height:1.2em}
+
 /* ── HERO ── */
-.hero{
-  min-height:100vh;
-  background:linear-gradient(175deg,#e8f4ff 0%,#fff8ee 55%,#fef0d0 100%);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;padding:2rem;position:relative;overflow:hidden;
-}
+.hero{min-height:100vh;background:linear-gradient(175deg,#e8f4ff 0%,#fff8ee 55%,#fef0d0 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;position:relative;overflow:hidden}
 .hero-clouds{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .cloud{position:absolute;background:#fff;border-radius:50px;opacity:.7}
 .cloud::before,.cloud::after{content:'';position:absolute;background:#fff;border-radius:50%}
@@ -48,30 +51,21 @@ body{background:var(--sky);color:var(--ink);font-family:'DM Sans',sans-serif;min
 .c3::before{width:36px;height:36px;top:-16px;left:10px}
 .c3::after{width:24px;height:24px;top:-10px;left:36px}
 @keyframes drift{from{transform:translateX(-150px)}to{transform:translateX(110vw)}}
-
 .hero-train-icon{font-size:3.5rem;margin-bottom:1rem;animation:trainBob 3s ease-in-out infinite}
 @keyframes trainBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
-
-.hero-eyebrow{font-family:'DM Sans',sans-serif;font-size:.7rem;letter-spacing:.3em;color:var(--warm-dark);text-transform:uppercase;margin-bottom:.8rem;font-weight:500}
+.hero-eyebrow{font-size:.7rem;letter-spacing:.3em;color:var(--warm-dark);text-transform:uppercase;margin-bottom:.8rem;font-weight:500}
 .hero-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,10vw,6.5rem);font-weight:700;line-height:1;color:var(--ink);margin-bottom:.6rem}
 .hero-heart{color:var(--stamp)}
 .hero-sub{font-family:'IM Fell English',serif;font-style:italic;font-size:clamp(1rem,2.5vw,1.3rem);color:var(--body);margin-bottom:1.2rem;opacity:.8}
-.dday-badge{display:inline-block;background:var(--warm);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:500;padding:.45rem 1.4rem;border-radius:30px;letter-spacing:.05em;margin-bottom:2.5rem}
+.dday-badge{display:inline-block;background:var(--warm);color:var(--ink);font-size:.8rem;font-weight:500;padding:.45rem 1.4rem;border-radius:30px;letter-spacing:.05em;margin-bottom:2.5rem}
 .dday-badge span{font-size:1.1rem;font-weight:700;margin:0 .2em}
-
-/* NAV PILLS */
 .hero-nav{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-bottom:3rem}
-.nav-pill{font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.08em;color:var(--body);background:#fff;border:1.5px solid var(--rail);border-radius:20px;padding:.35rem 1rem;cursor:pointer;transition:all .25s;text-decoration:none}
+.nav-pill{font-size:.72rem;font-weight:500;letter-spacing:.08em;color:var(--body);background:#fff;border:1.5px solid var(--rail);border-radius:20px;padding:.35rem 1rem;cursor:pointer;transition:all .25s;text-decoration:none}
 .nav-pill:hover{background:var(--warm);border-color:var(--warm);color:var(--ink)}
-
-/* RAIL LINE at bottom of hero */
 .hero-rail{position:absolute;bottom:0;left:0;right:0;height:48px;background:#f7f0e0;border-top:3px solid var(--rail-dark);display:flex;align-items:center;overflow:hidden}
-.rail-ties{display:flex;gap:22px;padding:0 8px;align-items:center}
-.rail-tie{width:18px;height:10px;background:var(--rail-dark);border-radius:2px;opacity:.5;flex-shrink:0}
 .rail-top{position:absolute;top:0;left:0;right:0;height:4px;background:var(--rail-dark)}
 .rail-bot{position:absolute;top:14px;left:0;right:0;height:4px;background:var(--rail-dark)}
-
-.scroll-hint{font-family:'DM Sans',sans-serif;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);animation:pulse 2s ease-in-out infinite}
+.scroll-hint{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
 
 /* ── RAIL CONNECTOR ── */
@@ -81,30 +75,26 @@ body{background:var(--sky);color:var(--ink);font-family:'DM Sans',sans-serif;min
 .rc-track2{height:4px;background:var(--rail-dark);width:100%;margin-top:14px}
 .rc-ties-wrap{position:absolute;inset:0;display:flex;align-items:center;gap:20px;padding:0 10px;overflow:hidden}
 .rc-tie{width:16px;height:32px;background:var(--rail-dark);opacity:.35;border-radius:2px;flex-shrink:0}
-.station-badge{position:relative;z-index:2;background:var(--warm);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:.35rem 1.2rem;border-radius:4px;border:2px solid var(--warm-dark);box-shadow:0 2px 8px rgba(200,140,40,.2)}
+.station-badge{position:relative;z-index:2;background:var(--warm);color:var(--ink);font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:.35rem 1.2rem;border-radius:4px;border:2px solid var(--warm-dark)}
 
 /* ── CHAPTER ── */
-.chapter{padding:4rem 0;position:relative}
+.chapter{padding:4rem 0}
 .chapter-bg-2022{background:linear-gradient(180deg,#fff8ee 0%,#fff3e0 100%)}
 .chapter-bg-2023{background:linear-gradient(180deg,#eefaf4 0%,#e8f8f0 100%)}
 .chapter-bg-2024{background:linear-gradient(180deg,#eef4ff 0%,#e8f0ff 100%)}
 .chapter-bg-2025{background:linear-gradient(180deg,#fff0f5 0%,#ffe8f0 100%)}
 .chapter-bg-2026{background:linear-gradient(180deg,#f5f0ff 0%,#ede8ff 100%)}
-
 .chapter-inner{max-width:1200px;margin:0 auto;padding:0 2rem}
-
-/* CHAPTER HEADER = TICKET HEADER */
 .chapter-header{display:flex;align-items:stretch;margin-bottom:3rem;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.08);border:1.5px solid rgba(0,0,0,.06)}
 .ch-left{padding:1.8rem 2rem;flex:1;background:#fff}
-.ch-num{font-family:'DM Sans',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.ch-num{font-size:.65rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
 .ch-year{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,4rem);font-weight:700;line-height:1;color:var(--ink)}
 .ch-tag{font-family:'IM Fell English',serif;font-style:italic;font-size:1rem;color:var(--body);margin-top:.3rem;opacity:.75}
 .ch-right{padding:1.2rem 1.8rem;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;min-width:160px;position:relative}
-.ch-right::before{content:'';position:absolute;left:0;top:16px;bottom:16px;width:1px;border-left:2px dashed rgba(0,0,0,.12)}
-.ch-stamp{font-family:'DM Sans',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;border:2px solid currentColor;border-radius:4px;padding:.25rem .7rem;transform:rotate(-6deg);display:inline-block}
-.ch-count{font-family:'DM Sans',sans-serif;font-size:.72rem;color:var(--muted);text-align:right}
+.ch-right::before{content:'';position:absolute;left:0;top:16px;bottom:16px;border-left:2px dashed rgba(0,0,0,.12)}
+.ch-stamp{font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;border:2px solid currentColor;border-radius:4px;padding:.25rem .7rem;transform:rotate(-6deg);display:inline-block}
+.ch-count{font-size:.72rem;color:var(--muted);text-align:right}
 .ch-count strong{display:block;font-size:1.4rem;color:var(--ink);font-weight:700}
-
 .accent-2022{color:var(--warm-dark)}.bg-accent-2022{background:#fff8ee}.border-2022{border-color:var(--warm)}
 .accent-2023{color:var(--green)}.bg-accent-2023{background:#eefaf4}.border-2023{border-color:var(--green)}
 .accent-2024{color:var(--blue)}.bg-accent-2024{background:#eef4ff}.border-2024{border-color:var(--blue)}
@@ -115,12 +105,11 @@ body{background:var(--sky);color:var(--ink);font-family:'DM Sans',sans-serif;min
 .trip-block{margin-bottom:2.5rem}
 .trip-header{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
 .trip-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
-.trip-month{font-family:'DM Sans',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.trip-place{font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:500;color:var(--ink)}
+.trip-month{font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.trip-place{font-size:.95rem;font-weight:500;color:var(--ink)}
 
 /* PHOTO GRID */
 .photo-grid{display:grid;gap:.85rem}
-.pg-1{grid-template-columns:1fr}
 .pg-2{grid-template-columns:repeat(2,1fr)}
 .pg-3{grid-template-columns:repeat(3,1fr)}
 .pg-feat{grid-template-columns:1.55fr 1fr;grid-template-rows:auto auto}
@@ -128,54 +117,51 @@ body{background:var(--sky);color:var(--ink);font-family:'DM Sans',sans-serif;min
 .pg-feat-r{grid-template-columns:1fr 1.55fr;grid-template-rows:auto auto}
 .pg-feat-r .photo-card:last-child{grid-row:1/3}
 
-/* PHOTO CARD = POLAROID STYLE */
+/* PHOTO CARD */
 .photo-card{position:relative;overflow:hidden;cursor:pointer;border-radius:6px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.1);transition:transform .3s,box-shadow .3s}
 .photo-card:hover{transform:translateY(-4px) rotate(.5deg);box-shadow:0 8px 24px rgba(0,0,0,.15)}
 .photo-card.ar-23{aspect-ratio:2/3}
 .photo-card.ar-34{aspect-ratio:3/4}
-.photo-card.ar-11{aspect-ratio:1/1}
 .photo-card.ar-43{aspect-ratio:4/3}
-.photo-card.ar-169{aspect-ratio:16/9}
-
 .photo-inner{position:relative;width:100%;height:100%;overflow:hidden}
 .photo-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .photo-card:hover .photo-img{transform:scale(1.04)}
-
 .photo-ph{width:100%;height:100%;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;background:#fafaf8;transition:background .25s;border:2px dashed #ddd5c8}
 .photo-card:hover .photo-ph{background:#f5f0e8;border-color:#c0a878}
 .ph-plus{width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--muted);transition:all .25s}
 .photo-card:hover .ph-plus{background:var(--warm);color:#fff}
 .ph-lbl{font-size:.65rem;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;font-weight:500}
 .ph-hint{font-family:'IM Fell English',serif;font-style:italic;font-size:.8rem;color:#c0b09a;text-align:center;padding:0 .8rem;line-height:1.4}
-
-/* CAPTION BAR */
-.photo-caption-bar{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(255,255,255,.97) 0%,rgba(255,255,255,0) 100%);padding:.7rem .8rem .5rem;opacity:0;transition:opacity .35s}
+.photo-caption-bar{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(255,255,255,.97) 0%,transparent 100%);padding:.7rem .8rem .5rem;opacity:0;transition:opacity .35s}
 .photo-card:hover .photo-caption-bar{opacity:1}
 .cap-loc{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--warm-dark);font-weight:600;margin-bottom:.15rem}
 .cap-txt{font-family:'IM Fell English',serif;font-style:italic;font-size:.85rem;color:var(--body);line-height:1.3}
-
-/* DELETE */
 .del-btn{position:absolute;top:8px;right:8px;width:24px;height:24px;background:rgba(255,255,255,.9);border:1px solid #ddd;border-radius:50%;color:#888;font-size:.65rem;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:10;transition:all .2s}
 .photo-card:hover .del-btn{display:flex}
 .del-btn:hover{background:var(--stamp);color:#fff;border-color:var(--stamp)}
 
+/* UPLOAD PROGRESS */
+.upload-progress{position:absolute;inset:0;background:rgba(255,255,255,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;z-index:5}
+.progress-bar-wrap{width:70%;height:6px;background:#eee;border-radius:3px;overflow:hidden}
+.progress-bar{height:100%;background:var(--warm);border-radius:3px;width:0%;transition:width .3s}
+.progress-txt{font-size:.7rem;color:var(--muted);letter-spacing:.08em}
+
 /* MUSIC BTN */
 .music-btn{position:fixed;top:1.2rem;right:1.2rem;z-index:9999;width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid var(--warm);color:var(--warm-dark);cursor:pointer;font-size:.95rem;display:flex;align-items:center;justify-content:center;transition:all .25s;box-shadow:0 2px 10px rgba(0,0,0,.1)}
-.music-btn:hover,.music-btn.playing{background:var(--warm);color:#fff;box-shadow:0 4px 16px rgba(232,168,64,.4)}
+.music-btn:hover,.music-btn.playing{background:var(--warm);color:#fff}
 
 /* MODAL */
 .modal-bg{display:none;position:fixed;inset:0;background:rgba(42,34,24,.6);z-index:9997;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
 .modal-box{background:#fff;border-radius:16px;padding:2.5rem;width:min(440px,90vw);box-shadow:0 20px 60px rgba(0,0,0,.15)}
-.modal-title{font-family:'DM Sans',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--muted);text-transform:uppercase;margin-bottom:1.5rem}
+.modal-title{font-size:.65rem;font-weight:700;letter-spacing:.25em;color:var(--muted);text-transform:uppercase;margin-bottom:1.5rem}
 .modal-field{margin-bottom:1.1rem}
 .modal-lbl{font-size:.7rem;font-weight:600;letter-spacing:.1em;color:var(--body);text-transform:uppercase;display:block;margin-bottom:.4rem}
 .modal-inp{width:100%;background:#f8f6f2;border:1.5px solid #e8e0d4;border-radius:8px;color:var(--ink);font-family:'DM Sans',sans-serif;font-size:.95rem;padding:.6rem .9rem;outline:none;transition:border-color .25s}
 .modal-inp:focus{border-color:var(--warm)}
 .modal-inp.italic{font-family:'IM Fell English',serif;font-style:italic}
 .modal-btns{display:flex;gap:.75rem;justify-content:flex-end;margin-top:1.8rem}
-.mbtn{font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:500;padding:.55rem 1.3rem;border-radius:8px;cursor:pointer;border:1.5px solid;transition:all .2s}
+.mbtn{font-size:.85rem;font-weight:500;padding:.55rem 1.3rem;border-radius:8px;cursor:pointer;border:1.5px solid;transition:all .2s}
 .mbtn.skip{background:#fff;border-color:#ddd;color:var(--muted)}
-.mbtn.skip:hover{border-color:var(--body);color:var(--body)}
 .mbtn.save{background:var(--warm);border-color:var(--warm-dark);color:var(--ink)}
 .mbtn.save:hover{background:var(--warm-dark);color:#fff}
 
@@ -184,33 +170,31 @@ body{background:var(--sky);color:var(--ink);font-family:'DM Sans',sans-serif;min
 .closing-train{font-size:2.5rem;margin-bottom:1.5rem}
 .closing-quote{font-family:'IM Fell English',serif;font-style:italic;font-size:clamp(1.2rem,3vw,1.8rem);color:var(--body);line-height:1.75;max-width:540px;margin:0 auto 1.5rem;opacity:.9}
 .closing-names{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--ink);font-weight:700}
-.closing-date{font-family:'DM Sans',sans-serif;font-size:.8rem;color:var(--muted);margin-top:.4rem;letter-spacing:.08em}
+.closing-date{font-size:.8rem;color:var(--muted);margin-top:.4rem;letter-spacing:.08em}
 
-/* RESPONSIVE */
-@media(max-width:860px){
-  .pg-feat,.pg-feat-r{grid-template-columns:1fr;grid-template-rows:auto}
-  .pg-feat .photo-card:first-child,.pg-feat-r .photo-card:last-child{grid-row:auto}
-  .ch-right{min-width:120px}
-}
-@media(max-width:580px){
-  .pg-3{grid-template-columns:repeat(2,1fr)}
-  .pg-2{grid-template-columns:1fr}
-}
+@media(max-width:860px){.pg-feat,.pg-feat-r{grid-template-columns:1fr;grid-template-rows:auto}.pg-feat .photo-card:first-child,.pg-feat-r .photo-card:last-child{grid-row:auto}.ch-right{min-width:120px}}
+@media(max-width:580px){.pg-3{grid-template-columns:repeat(2,1fr)}.pg-2{grid-template-columns:1fr}}
 input[type=file]{display:none}
 </style>
 </head>
 <body>
 
+<!-- LOCK SCREEN -->
+<div id="lockScreen">
+  <div class="lock-icon">🔐</div>
+  <h2>airi ♡ woogi</h2>
+  <p>우리만의 공간이에요</p>
+  <input type="password" id="pwInput" placeholder="비밀번호" maxlength="20" onkeydown="if(event.key==='Enter')checkPw()">
+  <button onclick="checkPw()">입장하기</button>
+  <p class="lock-err" id="lockErr"></p>
+</div>
+
 <button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="배경음악">♪</button>
 <audio id="bgAudio" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
 
-<!-- ═══ HERO ═══ -->
+<!-- HERO -->
 <section class="hero">
-  <div class="hero-clouds">
-    <div class="cloud c1"></div>
-    <div class="cloud c2"></div>
-    <div class="cloud c3"></div>
-  </div>
+  <div class="hero-clouds"><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div></div>
   <div style="position:relative;z-index:1">
     <div class="hero-train-icon">🚂</div>
     <p class="hero-eyebrow">our journey together</p>
@@ -226,329 +210,79 @@ input[type=file]{display:none}
     </nav>
     <p class="scroll-hint">scroll to board</p>
   </div>
-  <div class="hero-rail">
-    <div class="rail-top"></div>
-    <div class="rail-bot"></div>
-    <div class="rail-ties" id="heroTies"></div>
-  </div>
+  <div class="hero-rail"><div class="rail-top"></div><div class="rail-bot"></div></div>
 </section>
 
-<!-- CONNECTOR -->
-<div class="rail-connector">
-  <div class="rc-inner">
-    <div class="rc-track"></div>
-    <div class="rc-track2"></div>
-    <div class="rc-ties-wrap" id="ties0"></div>
-  </div>
-  <div class="station-badge">출발역 · 2022</div>
-</div>
+<div class="rail-connector"><div class="rc-inner"><div class="rc-track"></div><div class="rc-track2"></div><div class="rc-ties-wrap" id="ties0"></div></div><div class="station-badge">출발역 · 2022</div></div>
 
-<!-- ═══ 2022 ═══ -->
-<section class="chapter chapter-bg-2022" id="ch2022">
-  <div class="chapter-inner">
-    <div class="chapter-header border-2022" style="border-width:0 0 0 5px">
-      <div class="ch-left">
-        <p class="ch-num">Chapter I · 2022</p>
-        <p class="ch-year">2022</p>
-        <p class="ch-tag">where it all began — 우리 여행의 시작</p>
-      </div>
-      <div class="ch-right bg-accent-2022">
-        <span class="ch-stamp accent-2022">탑승</span>
-        <div class="ch-count"><strong>1</strong>회 여행</div>
-      </div>
-    </div>
-
-    <div class="trip-block">
-      <div class="trip-header">
-        <div class="trip-dot" style="background:var(--warm)"></div>
-        <span class="trip-month">December</span>
-        <span class="trip-place">도쿄 · 우에노 · 아사쿠사</span>
-      </div>
-      <div class="photo-grid pg-feat">
-        <div class="photo-card ar-23" data-slot="2022-0" onclick="handleClick('2022-0')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">우에노의 첫 겨울</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2022-0"></p><p class="cap-txt" id="cap-2022-0"></p></div></div><button class="del-btn" onclick="delP('2022-0',event)">✕</button></div>
-        <div class="photo-card ar-34" data-slot="2022-1" onclick="handleClick('2022-1')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">아사쿠사 골목</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2022-1"></p><p class="cap-txt" id="cap-2022-1"></p></div></div><button class="del-btn" onclick="delP('2022-1',event)">✕</button></div>
-        <div class="photo-card ar-34" data-slot="2022-2" onclick="handleClick('2022-2')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">도쿄의 밤</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2022-2"></p><p class="cap-txt" id="cap-2022-2"></p></div></div><button class="del-btn" onclick="delP('2022-2',event)">✕</button></div>
-      </div>
-    </div>
-  </div>
-</section>
+<!-- 2022 -->
+<section class="chapter chapter-bg-2022" id="ch2022"><div class="chapter-inner">
+  <div class="chapter-header border-2022" style="border-width:0 0 0 5px"><div class="ch-left"><p class="ch-num">Chapter I · 2022</p><p class="ch-year">2022</p><p class="ch-tag">where it all began — 우리 여행의 시작</p></div><div class="ch-right bg-accent-2022"><span class="ch-stamp accent-2022">탑승</span><div class="ch-count"><strong>1</strong>회 여행</div></div></div>
+  <div class="trip-block"><div class="trip-header"><div class="trip-dot" style="background:var(--warm)"></div><span class="trip-month">December</span><span class="trip-place">도쿄 · 우에노 · 아사쿠사</span></div>
+  <div class="photo-grid pg-feat">
+    <div class="photo-card ar-23" data-slot="2022-0" onclick="handleClick('2022-0')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">우에노의 첫 겨울</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2022-0"></p><p class="cap-txt" id="cap-2022-0"></p></div></div><button class="del-btn" onclick="delP('2022-0',event)">✕</button></div>
+    <div class="photo-card ar-34" data-slot="2022-1" onclick="handleClick('2022-1')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">아사쿠사 골목</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2022-1"></p><p class="cap-txt" id="cap-2022-1"></p></div></div><button class="del-btn" onclick="delP('2022-1',event)">✕</button></div>
+    <div class="photo-card ar-34" data-slot="2022-2" onclick="handleClick('2022-2')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">도쿄의 밤</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2022-2"></p><p class="cap-txt" id="cap-2022-2"></p></div></div><button class="del-btn" onclick="delP('2022-2',event)">✕</button></div>
+  </div></div>
+</div></section>
 
 <div class="rail-connector"><div class="rc-inner"><div class="rc-track"></div><div class="rc-track2"></div><div class="rc-ties-wrap" id="ties1"></div></div><div class="station-badge">2023역 도착 🌸</div></div>
 
-<!-- ═══ 2023 ═══ -->
-<section class="chapter chapter-bg-2023" id="ch2023">
-  <div class="chapter-inner">
-    <div class="chapter-header border-2023" style="border-width:0 0 0 5px">
-      <div class="ch-left">
-        <p class="ch-num">Chapter II · 2023</p>
-        <p class="ch-year">2023</p>
-        <p class="ch-tag">the world opens up — 세상이 우리에게 열리다</p>
-      </div>
-      <div class="ch-right bg-accent-2023">
-        <span class="ch-stamp accent-2023">탑승</span>
-        <div class="ch-count"><strong>7</strong>회 여행</div>
-      </div>
-    </div>
-
-    <div class="trip-block">
-      <div class="trip-header"><div class="trip-dot" style="background:var(--green)"></div><span class="trip-month">March</span><span class="trip-place">서울</span></div>
-      <div class="photo-grid pg-2">
-        <div class="photo-card ar-34" data-slot="2023-0" onclick="handleClick('2023-0')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">서울의 봄</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-0"></p><p class="cap-txt" id="cap-2023-0"></p></div></div><button class="del-btn" onclick="delP('2023-0',event)">✕</button></div>
-        <div class="photo-card ar-34" data-slot="2023-1" onclick="handleClick('2023-1')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">봄날 산책</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-1"></p><p class="cap-txt" id="cap-2023-1"></p></div></div><button class="del-btn" onclick="delP('2023-1',event)">✕</button></div>
-      </div>
-    </div>
-
-    <div class="trip-block">
-      <div class="trip-header"><div class="trip-dot" style="background:var(--green)"></div><span class="trip-month">April</span><span class="trip-place">도쿄 (벚꽃 시즌)</span></div>
-      <div class="photo-grid pg-3">
-        <div class="photo-card ar-23" data-slot="2023-2" onclick="handleClick('2023-2')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">도쿄 봄비</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-2"></p><p class="cap-txt" id="cap-2023-2"></p></div></div><button class="del-btn" onclick="delP('2023-2',event)">✕</button></div>
-        <div class="photo-card ar-23" data-slot="2023-3" onclick="handleClick('2023-3')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">벚꽃 아래서</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-3"></p><p class="cap-txt" id="cap-2023-3"></p></div></div><button class="del-btn" onclick="delP('2023-3',event)">✕</button></div>
-        <div class="photo-card ar-23" data-slot="2023-4" onclick="handleClick('2023-4')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">도쿄 골목</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-4"></p><p class="cap-txt" id="cap-2023-4"></p></div></div><button class="del-btn" onclick="delP('2023-4',event)">✕</button></div>
-      </div>
-    </div>
-
-    <div class="trip-block">
-      <div class="trip-header"><div class="trip-dot" style="background:var(--green)"></div><span class="trip-month">May</span><span class="trip-place">광교</span></div>
-      <div class="photo-grid pg-2">
-        <div class="photo-card ar-43" data-slot="2023-5" onclick="handleClick('2023-5')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">광교 산책</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-5"></p><p class="cap-txt" id="cap-2023-5"></p></div></div><button class="del-btn" onclick="delP('2023-5',event)">✕</button></div>
-        <div class="photo-card ar-43" data-slot="2023-6" onclick="handleClick('2023-6')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">초여름의 빛</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-6"></p><p class="cap-txt" id="cap-2023-6"></p></div></div><button class="del-btn" onclick="delP('2023-6',event)">✕</button></div>
-      </div>
-    </div>
-
-    <div class="trip-block">
-      <div class="trip-header"><div class="trip-dot" style="background:var(--green)"></div><span class="trip-month">August</span><span class="trip-place">시즈오카 · 이즈</span></div>
-      <div class="photo-grid pg-feat">
-        <div class="photo-card ar-23" data-slot="2023-7" onclick="handleClick('2023-7')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">이즈 바다</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-7"></p><p class="cap-txt" id="cap-2023-7"></p></div></div><button class="del-btn" onclick="delP('2023-7',event)">✕</button></div>
-        <div class="photo-card ar-34" data-slot="2023-8" onclick="handleClick('2023-8')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">여름 파도</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-8"></p><p class="cap-txt" id="cap-2023-8"></p></div></div><button class="del-btn" onclick="delP('2023-8',event)">✕</button></div>
-        <div class="photo-card ar-34" data-slot="2023-9" onclick="handleClick('2023-9')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">시즈오카의 하늘</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-9"></p><p class="cap-txt" id="cap-2023-9"></p></div></div><button class="del-btn" onclick="delP('2023-9',event)">✕</button></div>
-      </div>
-    </div>
-
-    <div class="trip-block">
-      <div class="trip-header"><div class="trip-dot" style="background:var(--green)"></div><span class="trip-month">October</span><span class="trip-place">건대 · 롯데월드</span></div>
-      <div class="photo-grid pg-3">
-        <div class="photo-card ar-23" data-slot="2023-10" onclick="handleClick('2023-10')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">롯데월드 빛</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-10"></p><p class="cap-txt" id="cap-2023-10"></p></div></div><button class="del-btn" onclick="delP('2023-10',event)">✕</button></div>
-        <div class="photo-card ar-23" data-slot="2023-11" onclick="handleClick('2023-11')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">건대 가을 밤</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-11"></p><p class="cap-txt" id="cap-2023-11"></p></div></div><button class="del-btn" onclick="delP('2023-11',event)">✕</button></div>
-        <div class="photo-card ar-23" data-slot="2023-12" onclick="handleClick('2023-12')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">우리의 가을</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-12"></p><p class="cap-txt" id="cap-2023-12"></p></div></div><button class="del-btn" onclick="delP('2023-12',event)">✕</button></div>
-      </div>
-    </div>
-
-    <div class="trip-block">
-      <div class="trip-header"><div class="trip-dot" style="background:var(--green)"></div><span class="trip-month">November</span><span class="trip-place">건대</span></div>
-      <div class="photo-grid pg-2">
-        <div class="photo-card ar-34" data-slot="2023-13" onclick="handleClick('2023-13')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">11월의 건대</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-13"></p><p class="cap-txt" id="cap-2023-13"></p></div></div><button class="del-btn" onclick="delP('2023-13',event)">✕</button></div>
-        <div class="photo-card ar-34" data-slot="2023-14" onclick="handleClick('2023-14')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">늦가을 산책</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-14"></p><p class="cap-txt" id="cap-2023-14"></p></div></div><button class="del-btn" onclick="delP('2023-14',event)">✕</button></div>
-      </div>
-    </div>
-
-    <div class="trip-block">
-      <div class="trip-header"><div class="trip-dot" style="background:var(--green)"></div><span class="trip-month">December</span><span class="trip-place">우에노 시장 · 긴자</span></div>
-      <div class="photo-grid pg-feat-r">
-        <div class="photo-card ar-34" data-slot="2023-15" onclick="handleClick('2023-15')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">우에노 시장</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-15"></p><p class="cap-txt" id="cap-2023-15"></p></div></div><button class="del-btn" onclick="delP('2023-15',event)">✕</button></div>
-        <div class="photo-card ar-34" data-slot="2023-16" onclick="handleClick('2023-16')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">긴자의 밤</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-16"></p><p class="cap-txt" id="cap-2023-16"></p></div></div><button class="del-btn" onclick="delP('2023-16',event)">✕</button></div>
-        <div class="photo-card ar-23" data-slot="2023-17" onclick="handleClick('2023-17')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">도쿄 겨울</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-17"></p><p class="cap-txt" id="cap-2023-17"></p></div></div><button class="del-btn" onclick="delP('2023-17',event)">✕</button></div>
-      </div>
-    </div>
-  </div>
-</section>
+<!-- 2023 -->
+<section class="chapter chapter-bg-2023" id="ch2023"><div class="chapter-inner">
+  <div class="chapter-header border-2023" style="border-width:0 0 0 5px"><div class="ch-left"><p class="ch-num">Chapter II · 2023</p><p class="ch-year">2023</p><p class="ch-tag">the world opens up — 세상이 우리에게 열리다</p></div><div class="ch-right bg-accent-2023"><span class="ch-stamp accent-2023">탑승</span><div class="ch-count"><strong>7</strong>회 여행</div></div></div>
+  <div class="trip-block"><div class="trip-header"><div class="trip-dot" style="background:var(--green)"></div><span class="trip-month">March</span><span class="trip-place">서울</span></div><div class="photo-grid pg-2"><div class="photo-card ar-34" data-slot="2023-0" onclick="handleClick('2023-0')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">서울의 봄</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-0"></p><p class="cap-txt" id="cap-2023-0"></p></div></div><button class="del-btn" onclick="delP('2023-0',event)">✕</button></div><div class="photo-card ar-34" data-slot="2023-1" onclick="handleClick('2023-1')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">봄날 산책</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-1"></p><p class="cap-txt" id="cap-2023-1"></p></div></div><button class="del-btn" onclick="delP('2023-1',event)">✕</button></div></div></div>
+  <div class="trip-block"><div class="trip-header"><div class="trip-dot" style="background:var(--green)"></div><span class="trip-month">April</span><span class="trip-place">도쿄 (벚꽃 시즌)</span></div><div class="photo-grid pg-3"><div class="photo-card ar-23" data-slot="2023-2" onclick="handleClick('2023-2')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">도쿄 봄비</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-2"></p><p class="cap-txt" id="cap-2023-2"></p></div></div><button class="del-btn" onclick="delP('2023-2',event)">✕</button></div><div class="photo-card ar-23" data-slot="2023-3" onclick="handleClick('2023-3')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">벚꽃 아래서</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-3"></p><p class="cap-txt" id="cap-2023-3"></p></div></div><button class="del-btn" onclick="delP('2023-3',event)">✕</button></div><div class="photo-card ar-23" data-slot="2023-4" onclick="handleClick('2023-4')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">도쿄 골목</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-4"></p><p class="cap-txt" id="cap-2023-4"></p></div></div><button class="del-btn" onclick="delP('2023-4',event)">✕</button></div></div></div>
+  <div class="trip-block"><div class="trip-header"><div class="trip-dot" style="background:var(--green)"></div><span class="trip-month">May</span><span class="trip-place">광교</span></div><div class="photo-grid pg-2"><div class="photo-card ar-43" data-slot="2023-5" onclick="handleClick('2023-5')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">광교 산책</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-5"></p><p class="cap-txt" id="cap-2023-5"></p></div></div><button class="del-btn" onclick="delP('2023-5',event)">✕</button></div><div class="photo-card ar-43" data-slot="2023-6" onclick="handleClick('2023-6')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">초여름의 빛</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-6"></p><p class="cap-txt" id="cap-2023-6"></p></div></div><button class="del-btn" onclick="delP('2023-6',event)">✕</button></div></div></div>
+  <div class="trip-block"><div class="trip-header"><div class="trip-dot" style="background:var(--green)"></div><span class="trip-month">August</span><span class="trip-place">시즈오카 · 이즈</span></div><div class="photo-grid pg-feat"><div class="photo-card ar-23" data-slot="2023-7" onclick="handleClick('2023-7')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">이즈 바다</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-7"></p><p class="cap-txt" id="cap-2023-7"></p></div></div><button class="del-btn" onclick="delP('2023-7',event)">✕</button></div><div class="photo-card ar-34" data-slot="2023-8" onclick="handleClick('2023-8')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">여름 파도</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-8"></p><p class="cap-txt" id="cap-2023-8"></p></div></div><button class="del-btn" onclick="delP('2023-8',event)">✕</button></div><div class="photo-card ar-34" data-slot="2023-9" onclick="handleClick('2023-9')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">시즈오카의 하늘</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-9"></p><p class="cap-txt" id="cap-2023-9"></p></div></div><button class="del-btn" onclick="delP('2023-9',event)">✕</button></div></div></div>
+  <div class="trip-block"><div class="trip-header"><div class="trip-dot" style="background:var(--green)"></div><span class="trip-month">October</span><span class="trip-place">건대 · 롯데월드</span></div><div class="photo-grid pg-3"><div class="photo-card ar-23" data-slot="2023-10" onclick="handleClick('2023-10')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">롯데월드 빛</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-10"></p><p class="cap-txt" id="cap-2023-10"></p></div></div><button class="del-btn" onclick="delP('2023-10',event)">✕</button></div><div class="photo-card ar-23" data-slot="2023-11" onclick="handleClick('2023-11')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">건대 가을 밤</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-11"></p><p class="cap-txt" id="cap-2023-11"></p></div></div><button class="del-btn" onclick="delP('2023-11',event)">✕</button></div><div class="photo-card ar-23" data-slot="2023-12" onclick="handleClick('2023-12')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">우리의 가을</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-12"></p><p class="cap-txt" id="cap-2023-12"></p></div></div><button class="del-btn" onclick="delP('2023-12',event)">✕</button></div></div></div>
+  <div class="trip-block"><div class="trip-header"><div class="trip-dot" style="background:var(--green)"></div><span class="trip-month">November</span><span class="trip-place">건대</span></div><div class="photo-grid pg-2"><div class="photo-card ar-34" data-slot="2023-13" onclick="handleClick('2023-13')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">11월의 건대</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-13"></p><p class="cap-txt" id="cap-2023-13"></p></div></div><button class="del-btn" onclick="delP('2023-13',event)">✕</button></div><div class="photo-card ar-34" data-slot="2023-14" onclick="handleClick('2023-14')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">늦가을 산책</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-14"></p><p class="cap-txt" id="cap-2023-14"></p></div></div><button class="del-btn" onclick="delP('2023-14',event)">✕</button></div></div></div>
+  <div class="trip-block"><div class="trip-header"><div class="trip-dot" style="background:var(--green)"></div><span class="trip-month">December</span><span class="trip-place">우에노 시장 · 긴자</span></div><div class="photo-grid pg-feat-r"><div class="photo-card ar-34" data-slot="2023-15" onclick="handleClick('2023-15')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">우에노 시장</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-15"></p><p class="cap-txt" id="cap-2023-15"></p></div></div><button class="del-btn" onclick="delP('2023-15',event)">✕</button></div><div class="photo-card ar-34" data-slot="2023-16" onclick="handleClick('2023-16')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">긴자의 밤</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-16"></p><p class="cap-txt" id="cap-2023-16"></p></div></div><button class="del-btn" onclick="delP('2023-16',event)">✕</button></div><div class="photo-card ar-23" data-slot="2023-17" onclick="handleClick('2023-17')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">도쿄 겨울</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2023-17"></p><p class="cap-txt" id="cap-2023-17"></p></div></div><button class="del-btn" onclick="delP('2023-17',event)">✕</button></div></div></div>
+</div></section>
 
 <div class="rail-connector"><div class="rc-inner"><div class="rc-track"></div><div class="rc-track2"></div><div class="rc-ties-wrap" id="ties2"></div></div><div class="station-badge">2024역 도착 🌊</div></div>
 
-<!-- ═══ 2024 ═══ -->
-<section class="chapter chapter-bg-2024" id="ch2024">
-  <div class="chapter-inner">
-    <div class="chapter-header border-2024" style="border-width:0 0 0 5px">
-      <div class="ch-left">
-        <p class="ch-num">Chapter III · 2024</p>
-        <p class="ch-year">2024</p>
-        <p class="ch-tag">love in every frame — 모든 장면이 사랑</p>
-      </div>
-      <div class="ch-right bg-accent-2024">
-        <span class="ch-stamp accent-2024">탑승</span>
-        <div class="ch-count"><strong>5</strong>회 여행</div>
-      </div>
-    </div>
-
-    <div class="trip-block">
-      <div class="trip-header"><div class="trip-dot" style="background:var(--blue)"></div><span class="trip-month">February</span><span class="trip-place">수원</span></div>
-      <div class="photo-grid pg-2">
-        <div class="photo-card ar-34" data-slot="2024-0" onclick="handleClick('2024-0')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">수원 겨울</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2024-0"></p><p class="cap-txt" id="cap-2024-0"></p></div></div><button class="del-btn" onclick="delP('2024-0',event)">✕</button></div>
-        <div class="photo-card ar-34" data-slot="2024-1" onclick="handleClick('2024-1')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">화성 성곽</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2024-1"></p><p class="cap-txt" id="cap-2024-1"></p></div></div><button class="del-btn" onclick="delP('2024-1',event)">✕</button></div>
-      </div>
-    </div>
-
-    <div class="trip-block">
-      <div class="trip-header"><div class="trip-dot" style="background:var(--blue)"></div><span class="trip-month">June</span><span class="trip-place">시즈오카 해변 · 도쿄타워 · 카메아리</span></div>
-      <div class="photo-grid pg-feat">
-        <div class="photo-card ar-23" data-slot="2024-2" onclick="handleClick('2024-2')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">시즈오카 해변</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2024-2"></p><p class="cap-txt" id="cap-2024-2"></p></div></div><button class="del-btn" onclick="delP('2024-2',event)">✕</button></div>
-        <div class="photo-card ar-34" data-slot="2024-3" onclick="handleClick('2024-3')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">도쿄타워</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2024-3"></p><p class="cap-txt" id="cap-2024-3"></p></div></div><button class="del-btn" onclick="delP('2024-3',event)">✕</button></div>
-        <div class="photo-card ar-34" data-slot="2024-4" onclick="handleClick('2024-4')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">카메아리</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2024-4"></p><p class="cap-txt" id="cap-2024-4"></p></div></div><button class="del-btn" onclick="delP('2024-4',event)">✕</button></div>
-      </div>
-    </div>
-
-    <div class="trip-block">
-      <div class="trip-header"><div class="trip-dot" style="background:var(--blue)"></div><span class="trip-month">August</span><span class="trip-place">수원 · 아쿠아리움</span></div>
-      <div class="photo-grid pg-3">
-        <div class="photo-card ar-23" data-slot="2024-5" onclick="handleClick('2024-5')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">아쿠아리움</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2024-5"></p><p class="cap-txt" id="cap-2024-5"></p></div></div><button class="del-btn" onclick="delP('2024-5',event)">✕</button></div>
-        <div class="photo-card ar-23" data-slot="2024-6" onclick="handleClick('2024-6')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">수원 여름</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2024-6"></p><p class="cap-txt" id="cap-2024-6"></p></div></div><button class="del-btn" onclick="delP('2024-6',event)">✕</button></div>
-        <div class="photo-card ar-23" data-slot="2024-7" onclick="handleClick('2024-7')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">물빛 아래</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2024-7"></p><p class="cap-txt" id="cap-2024-7"></p></div></div><button class="del-btn" onclick="delP('2024-7',event)">✕</button></div>
-      </div>
-    </div>
-
-    <div class="trip-block">
-      <div class="trip-header"><div class="trip-dot" style="background:var(--blue)"></div><span class="trip-month">October</span><span class="trip-place">롯데월드 할로윈</span></div>
-      <div class="photo-grid pg-2">
-        <div class="photo-card ar-23" data-slot="2024-8" onclick="handleClick('2024-8')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">할로윈 밤</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2024-8"></p><p class="cap-txt" id="cap-2024-8"></p></div></div><button class="del-btn" onclick="delP('2024-8',event)">✕</button></div>
-        <div class="photo-card ar-23" data-slot="2024-9" onclick="handleClick('2024-9')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">롯데월드</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2024-9"></p><p class="cap-txt" id="cap-2024-9"></p></div></div><button class="del-btn" onclick="delP('2024-9',event)">✕</button></div>
-      </div>
-    </div>
-
-    <div class="trip-block">
-      <div class="trip-header"><div class="trip-dot" style="background:var(--blue)"></div><span class="trip-month">December – January</span><span class="trip-place">오미야 · 가마쿠라 · 에노시마</span></div>
-      <div class="photo-grid pg-feat">
-        <div class="photo-card ar-23" data-slot="2024-10" onclick="handleClick('2024-10')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">가마쿠라 대불</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2024-10"></p><p class="cap-txt" id="cap-2024-10"></p></div></div><button class="del-btn" onclick="delP('2024-10',event)">✕</button></div>
-        <div class="photo-card ar-34" data-slot="2024-11" onclick="handleClick('2024-11')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">에노시마 바다</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2024-11"></p><p class="cap-txt" id="cap-2024-11"></p></div></div><button class="del-btn" onclick="delP('2024-11',event)">✕</button></div>
-        <div class="photo-card ar-34" data-slot="2024-12" onclick="handleClick('2024-12')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">오미야의 겨울</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2024-12"></p><p class="cap-txt" id="cap-2024-12"></p></div></div><button class="del-btn" onclick="delP('2024-12',event)">✕</button></div>
-      </div>
-    </div>
-  </div>
-</section>
+<!-- 2024 -->
+<section class="chapter chapter-bg-2024" id="ch2024"><div class="chapter-inner">
+  <div class="chapter-header border-2024" style="border-width:0 0 0 5px"><div class="ch-left"><p class="ch-num">Chapter III · 2024</p><p class="ch-year">2024</p><p class="ch-tag">love in every frame — 모든 장면이 사랑</p></div><div class="ch-right bg-accent-2024"><span class="ch-stamp accent-2024">탑승</span><div class="ch-count"><strong>5</strong>회 여행</div></div></div>
+  <div class="trip-block"><div class="trip-header"><div class="trip-dot" style="background:var(--blue)"></div><span class="trip-month">February</span><span class="trip-place">수원</span></div><div class="photo-grid pg-2"><div class="photo-card ar-34" data-slot="2024-0" onclick="handleClick('2024-0')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">수원 겨울</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2024-0"></p><p class="cap-txt" id="cap-2024-0"></p></div></div><button class="del-btn" onclick="delP('2024-0',event)">✕</button></div><div class="photo-card ar-34" data-slot="2024-1" onclick="handleClick('2024-1')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">화성 성곽</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2024-1"></p><p class="cap-txt" id="cap-2024-1"></p></div></div><button class="del-btn" onclick="delP('2024-1',event)">✕</button></div></div></div>
+  <div class="trip-block"><div class="trip-header"><div class="trip-dot" style="background:var(--blue)"></div><span class="trip-month">June</span><span class="trip-place">시즈오카 해변 · 도쿄타워 · 카메아리</span></div><div class="photo-grid pg-feat"><div class="photo-card ar-23" data-slot="2024-2" onclick="handleClick('2024-2')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">시즈오카 해변</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2024-2"></p><p class="cap-txt" id="cap-2024-2"></p></div></div><button class="del-btn" onclick="delP('2024-2',event)">✕</button></div><div class="photo-card ar-34" data-slot="2024-3" onclick="handleClick('2024-3')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">도쿄타워</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2024-3"></p><p class="cap-txt" id="cap-2024-3"></p></div></div><button class="del-btn" onclick="delP('2024-3',event)">✕</button></div><div class="photo-card ar-34" data-slot="2024-4" onclick="handleClick('2024-4')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">카메아리</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2024-4"></p><p class="cap-txt" id="cap-2024-4"></p></div></div><button class="del-btn" onclick="delP('2024-4',event)">✕</button></div></div></div>
+  <div class="trip-block"><div class="trip-header"><div class="trip-dot" style="background:var(--blue)"></div><span class="trip-month">August</span><span class="trip-place">수원 · 아쿠아리움</span></div><div class="photo-grid pg-3"><div class="photo-card ar-23" data-slot="2024-5" onclick="handleClick('2024-5')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">아쿠아리움</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2024-5"></p><p class="cap-txt" id="cap-2024-5"></p></div></div><button class="del-btn" onclick="delP('2024-5',event)">✕</button></div><div class="photo-card ar-23" data-slot="2024-6" onclick="handleClick('2024-6')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">수원 여름</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2024-6"></p><p class="cap-txt" id="cap-2024-6"></p></div></div><button class="del-btn" onclick="delP('2024-6',event)">✕</button></div><div class="photo-card ar-23" data-slot="2024-7" onclick="handleClick('2024-7')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">물빛 아래</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2024-7"></p><p class="cap-txt" id="cap-2024-7"></p></div></div><button class="del-btn" onclick="delP('2024-7',event)">✕</button></div></div></div>
+  <div class="trip-block"><div class="trip-header"><div class="trip-dot" style="background:var(--blue)"></div><span class="trip-month">October</span><span class="trip-place">롯데월드 할로윈</span></div><div class="photo-grid pg-2"><div class="photo-card ar-23" data-slot="2024-8" onclick="handleClick('2024-8')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">할로윈 밤</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2024-8"></p><p class="cap-txt" id="cap-2024-8"></p></div></div><button class="del-btn" onclick="delP('2024-8',event)">✕</button></div><div class="photo-card ar-23" data-slot="2024-9" onclick="handleClick('2024-9')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">롯데월드</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2024-9"></p><p class="cap-txt" id="cap-2024-9"></p></div></div><button class="del-btn" onclick="delP('2024-9',event)">✕</button></div></div></div>
+  <div class="trip-block"><div class="trip-header"><div class="trip-dot" style="background:var(--blue)"></div><span class="trip-month">December – January</span><span class="trip-place">오미야 · 가마쿠라 · 에노시마</span></div><div class="photo-grid pg-feat"><div class="photo-card ar-23" data-slot="2024-10" onclick="handleClick('2024-10')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">가마쿠라 대불</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2024-10"></p><p class="cap-txt" id="cap-2024-10"></p></div></div><button class="del-btn" onclick="delP('2024-10',event)">✕</button></div><div class="photo-card ar-34" data-slot="2024-11" onclick="handleClick('2024-11')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">에노시마 바다</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2024-11"></p><p class="cap-txt" id="cap-2024-11"></p></div></div><button class="del-btn" onclick="delP('2024-11',event)">✕</button></div><div class="photo-card ar-34" data-slot="2024-12" onclick="handleClick('2024-12')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">오미야의 겨울</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2024-12"></p><p class="cap-txt" id="cap-2024-12"></p></div></div><button class="del-btn" onclick="delP('2024-12',event)">✕</button></div></div></div>
+</div></section>
 
 <div class="rail-connector"><div class="rc-inner"><div class="rc-track"></div><div class="rc-track2"></div><div class="rc-ties-wrap" id="ties3"></div></div><div class="station-badge">2025역 도착 🌺</div></div>
 
-<!-- ═══ 2025 ═══ -->
-<section class="chapter chapter-bg-2025" id="ch2025">
-  <div class="chapter-inner">
-    <div class="chapter-header border-2025" style="border-width:0 0 0 5px">
-      <div class="ch-left">
-        <p class="ch-num">Chapter IV · 2025</p>
-        <p class="ch-year">2025</p>
-        <p class="ch-tag">deeper, further, together — 더 멀리, 더 깊이</p>
-      </div>
-      <div class="ch-right bg-accent-2025">
-        <span class="ch-stamp accent-2025">탑승</span>
-        <div class="ch-count"><strong>8</strong>회 여행</div>
-      </div>
-    </div>
-
-    <div class="trip-block">
-      <div class="trip-header"><div class="trip-dot" style="background:var(--pink)"></div><span class="trip-month">February</span><span class="trip-place">오키나와</span></div>
-      <div class="photo-grid pg-feat">
-        <div class="photo-card ar-23" data-slot="2025-0" onclick="handleClick('2025-0')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">오키나와 바다</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-0"></p><p class="cap-txt" id="cap-2025-0"></p></div></div><button class="del-btn" onclick="delP('2025-0',event)">✕</button></div>
-        <div class="photo-card ar-34" data-slot="2025-1" onclick="handleClick('2025-1')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">에메랄드 빛</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-1"></p><p class="cap-txt" id="cap-2025-1"></p></div></div><button class="del-btn" onclick="delP('2025-1',event)">✕</button></div>
-        <div class="photo-card ar-34" data-slot="2025-2" onclick="handleClick('2025-2')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">오키나와 저녁</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-2"></p><p class="cap-txt" id="cap-2025-2"></p></div></div><button class="del-btn" onclick="delP('2025-2',event)">✕</button></div>
-      </div>
-    </div>
-
-    <div class="trip-block">
-      <div class="trip-header"><div class="trip-dot" style="background:var(--pink)"></div><span class="trip-month">May</span><span class="trip-place">에버랜드</span></div>
-      <div class="photo-grid pg-3">
-        <div class="photo-card ar-23" data-slot="2025-3" onclick="handleClick('2025-3')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">에버랜드</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-3"></p><p class="cap-txt" id="cap-2025-3"></p></div></div><button class="del-btn" onclick="delP('2025-3',event)">✕</button></div>
-        <div class="photo-card ar-23" data-slot="2025-4" onclick="handleClick('2025-4')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">봄 놀이동산</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-4"></p><p class="cap-txt" id="cap-2025-4"></p></div></div><button class="del-btn" onclick="delP('2025-4',event)">✕</button></div>
-        <div class="photo-card ar-23" data-slot="2025-5" onclick="handleClick('2025-5')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">5월의 하루</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-5"></p><p class="cap-txt" id="cap-2025-5"></p></div></div><button class="del-btn" onclick="delP('2025-5',event)">✕</button></div>
-      </div>
-    </div>
-
-    <div class="trip-block">
-      <div class="trip-header"><div class="trip-dot" style="background:var(--pink)"></div><span class="trip-month">June</span><span class="trip-place">제주도</span></div>
-      <div class="photo-grid pg-feat-r">
-        <div class="photo-card ar-34" data-slot="2025-6" onclick="handleClick('2025-6')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">제주 한라산</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-6"></p><p class="cap-txt" id="cap-2025-6"></p></div></div><button class="del-btn" onclick="delP('2025-6',event)">✕</button></div>
-        <div class="photo-card ar-34" data-slot="2025-7" onclick="handleClick('2025-7')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">제주 바다</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-7"></p><p class="cap-txt" id="cap-2025-7"></p></div></div><button class="del-btn" onclick="delP('2025-7',event)">✕</button></div>
-        <div class="photo-card ar-23" data-slot="2025-8" onclick="handleClick('2025-8')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">제주의 여름</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-8"></p><p class="cap-txt" id="cap-2025-8"></p></div></div><button class="del-btn" onclick="delP('2025-8',event)">✕</button></div>
-      </div>
-    </div>
-
-    <div class="trip-block">
-      <div class="trip-header"><div class="trip-dot" style="background:var(--pink)"></div><span class="trip-month">July</span><span class="trip-place">인천 · 송도</span></div>
-      <div class="photo-grid pg-2">
-        <div class="photo-card ar-34" data-slot="2025-9" onclick="handleClick('2025-9')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">송도 야경</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-9"></p><p class="cap-txt" id="cap-2025-9"></p></div></div><button class="del-btn" onclick="delP('2025-9',event)">✕</button></div>
-        <div class="photo-card ar-34" data-slot="2025-10" onclick="handleClick('2025-10')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">인천 바다</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-10"></p><p class="cap-txt" id="cap-2025-10"></p></div></div><button class="del-btn" onclick="delP('2025-10',event)">✕</button></div>
-      </div>
-    </div>
-
-    <div class="trip-block">
-      <div class="trip-header"><div class="trip-dot" style="background:var(--pink)"></div><span class="trip-month">August</span><span class="trip-place">오미야 · 신덴 · 시부야</span></div>
-      <div class="photo-grid pg-3">
-        <div class="photo-card ar-23" data-slot="2025-11" onclick="handleClick('2025-11')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">오미야</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-11"></p><p class="cap-txt" id="cap-2025-11"></p></div></div><button class="del-btn" onclick="delP('2025-11',event)">✕</button></div>
-        <div class="photo-card ar-23" data-slot="2025-12" onclick="handleClick('2025-12')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">신덴 여름</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-12"></p><p class="cap-txt" id="cap-2025-12"></p></div></div><button class="del-btn" onclick="delP('2025-12',event)">✕</button></div>
-        <div class="photo-card ar-23" data-slot="2025-13" onclick="handleClick('2025-13')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">시부야 교차로</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-13"></p><p class="cap-txt" id="cap-2025-13"></p></div></div><button class="del-btn" onclick="delP('2025-13',event)">✕</button></div>
-      </div>
-    </div>
-
-    <div class="trip-block">
-      <div class="trip-header"><div class="trip-dot" style="background:var(--pink)"></div><span class="trip-month">October</span><span class="trip-place">수원 열기구 · 남산타워</span></div>
-      <div class="photo-grid pg-feat">
-        <div class="photo-card ar-23" data-slot="2025-14" onclick="handleClick('2025-14')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">열기구 위에서</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-14"></p><p class="cap-txt" id="cap-2025-14"></p></div></div><button class="del-btn" onclick="delP('2025-14',event)">✕</button></div>
-        <div class="photo-card ar-34" data-slot="2025-15" onclick="handleClick('2025-15')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">남산타워 가을</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-15"></p><p class="cap-txt" id="cap-2025-15"></p></div></div><button class="del-btn" onclick="delP('2025-15',event)">✕</button></div>
-        <div class="photo-card ar-34" data-slot="2025-16" onclick="handleClick('2025-16')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">서울 전경</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-16"></p><p class="cap-txt" id="cap-2025-16"></p></div></div><button class="del-btn" onclick="delP('2025-16',event)">✕</button></div>
-      </div>
-    </div>
-
-    <div class="trip-block">
-      <div class="trip-header"><div class="trip-dot" style="background:var(--pink)"></div><span class="trip-month">November</span><span class="trip-place">서울 충무로 · 수원역</span></div>
-      <div class="photo-grid pg-2">
-        <div class="photo-card ar-34" data-slot="2025-17" onclick="handleClick('2025-17')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">충무로 골목</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-17"></p><p class="cap-txt" id="cap-2025-17"></p></div></div><button class="del-btn" onclick="delP('2025-17',event)">✕</button></div>
-        <div class="photo-card ar-34" data-slot="2025-18" onclick="handleClick('2025-18')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">수원역 저녁</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-18"></p><p class="cap-txt" id="cap-2025-18"></p></div></div><button class="del-btn" onclick="delP('2025-18',event)">✕</button></div>
-      </div>
-    </div>
-
-    <div class="trip-block">
-      <div class="trip-header"><div class="trip-dot" style="background:var(--pink)"></div><span class="trip-month">December – January</span><span class="trip-place">도쿄 · 디즈니씨 · 츠키지 · 나리타</span></div>
-      <div class="photo-grid pg-feat">
-        <div class="photo-card ar-23" data-slot="2025-19" onclick="handleClick('2025-19')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">디즈니씨</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-19"></p><p class="cap-txt" id="cap-2025-19"></p></div></div><button class="del-btn" onclick="delP('2025-19',event)">✕</button></div>
-        <div class="photo-card ar-34" data-slot="2025-20" onclick="handleClick('2025-20')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">츠키지 시장</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-20"></p><p class="cap-txt" id="cap-2025-20"></p></div></div><button class="del-btn" onclick="delP('2025-20',event)">✕</button></div>
-        <div class="photo-card ar-34" data-slot="2025-21" onclick="handleClick('2025-21')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">나리타</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-21"></p><p class="cap-txt" id="cap-2025-21"></p></div></div><button class="del-btn" onclick="delP('2025-21',event)">✕</button></div>
-      </div>
-    </div>
-  </div>
-</section>
+<!-- 2025 -->
+<section class="chapter chapter-bg-2025" id="ch2025"><div class="chapter-inner">
+  <div class="chapter-header border-2025" style="border-width:0 0 0 5px"><div class="ch-left"><p class="ch-num">Chapter IV · 2025</p><p class="ch-year">2025</p><p class="ch-tag">deeper, further, together — 더 멀리, 더 깊이</p></div><div class="ch-right bg-accent-2025"><span class="ch-stamp accent-2025">탑승</span><div class="ch-count"><strong>8</strong>회 여행</div></div></div>
+  <div class="trip-block"><div class="trip-header"><div class="trip-dot" style="background:var(--pink)"></div><span class="trip-month">February</span><span class="trip-place">오키나와</span></div><div class="photo-grid pg-feat"><div class="photo-card ar-23" data-slot="2025-0" onclick="handleClick('2025-0')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">오키나와 바다</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-0"></p><p class="cap-txt" id="cap-2025-0"></p></div></div><button class="del-btn" onclick="delP('2025-0',event)">✕</button></div><div class="photo-card ar-34" data-slot="2025-1" onclick="handleClick('2025-1')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">에메랄드 빛</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-1"></p><p class="cap-txt" id="cap-2025-1"></p></div></div><button class="del-btn" onclick="delP('2025-1',event)">✕</button></div><div class="photo-card ar-34" data-slot="2025-2" onclick="handleClick('2025-2')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">오키나와 저녁</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-2"></p><p class="cap-txt" id="cap-2025-2"></p></div></div><button class="del-btn" onclick="delP('2025-2',event)">✕</button></div></div></div>
+  <div class="trip-block"><div class="trip-header"><div class="trip-dot" style="background:var(--pink)"></div><span class="trip-month">May</span><span class="trip-place">에버랜드</span></div><div class="photo-grid pg-3"><div class="photo-card ar-23" data-slot="2025-3" onclick="handleClick('2025-3')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">에버랜드</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-3"></p><p class="cap-txt" id="cap-2025-3"></p></div></div><button class="del-btn" onclick="delP('2025-3',event)">✕</button></div><div class="photo-card ar-23" data-slot="2025-4" onclick="handleClick('2025-4')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">봄 놀이동산</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-4"></p><p class="cap-txt" id="cap-2025-4"></p></div></div><button class="del-btn" onclick="delP('2025-4',event)">✕</button></div><div class="photo-card ar-23" data-slot="2025-5" onclick="handleClick('2025-5')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">5월의 하루</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-5"></p><p class="cap-txt" id="cap-2025-5"></p></div></div><button class="del-btn" onclick="delP('2025-5',event)">✕</button></div></div></div>
+  <div class="trip-block"><div class="trip-header"><div class="trip-dot" style="background:var(--pink)"></div><span class="trip-month">June</span><span class="trip-place">제주도</span></div><div class="photo-grid pg-feat-r"><div class="photo-card ar-34" data-slot="2025-6" onclick="handleClick('2025-6')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">제주 한라산</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-6"></p><p class="cap-txt" id="cap-2025-6"></p></div></div><button class="del-btn" onclick="delP('2025-6',event)">✕</button></div><div class="photo-card ar-34" data-slot="2025-7" onclick="handleClick('2025-7')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">제주 바다</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-7"></p><p class="cap-txt" id="cap-2025-7"></p></div></div><button class="del-btn" onclick="delP('2025-7',event)">✕</button></div><div class="photo-card ar-23" data-slot="2025-8" onclick="handleClick('2025-8')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">제주의 여름</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-8"></p><p class="cap-txt" id="cap-2025-8"></p></div></div><button class="del-btn" onclick="delP('2025-8',event)">✕</button></div></div></div>
+  <div class="trip-block"><div class="trip-header"><div class="trip-dot" style="background:var(--pink)"></div><span class="trip-month">July</span><span class="trip-place">인천 · 송도</span></div><div class="photo-grid pg-2"><div class="photo-card ar-34" data-slot="2025-9" onclick="handleClick('2025-9')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">송도 야경</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-9"></p><p class="cap-txt" id="cap-2025-9"></p></div></div><button class="del-btn" onclick="delP('2025-9',event)">✕</button></div><div class="photo-card ar-34" data-slot="2025-10" onclick="handleClick('2025-10')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">인천 바다</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-10"></p><p class="cap-txt" id="cap-2025-10"></p></div></div><button class="del-btn" onclick="delP('2025-10',event)">✕</button></div></div></div>
+  <div class="trip-block"><div class="trip-header"><div class="trip-dot" style="background:var(--pink)"></div><span class="trip-month">August</span><span class="trip-place">오미야 · 신덴 · 시부야</span></div><div class="photo-grid pg-3"><div class="photo-card ar-23" data-slot="2025-11" onclick="handleClick('2025-11')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">오미야</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-11"></p><p class="cap-txt" id="cap-2025-11"></p></div></div><button class="del-btn" onclick="delP('2025-11',event)">✕</button></div><div class="photo-card ar-23" data-slot="2025-12" onclick="handleClick('2025-12')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">신덴 여름</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-12"></p><p class="cap-txt" id="cap-2025-12"></p></div></div><button class="del-btn" onclick="delP('2025-12',event)">✕</button></div><div class="photo-card ar-23" data-slot="2025-13" onclick="handleClick('2025-13')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">시부야 교차로</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-13"></p><p class="cap-txt" id="cap-2025-13"></p></div></div><button class="del-btn" onclick="delP('2025-13',event)">✕</button></div></div></div>
+  <div class="trip-block"><div class="trip-header"><div class="trip-dot" style="background:var(--pink)"></div><span class="trip-month">October</span><span class="trip-place">수원 열기구 · 남산타워</span></div><div class="photo-grid pg-feat"><div class="photo-card ar-23" data-slot="2025-14" onclick="handleClick('2025-14')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">열기구 위에서</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-14"></p><p class="cap-txt" id="cap-2025-14"></p></div></div><button class="del-btn" onclick="delP('2025-14',event)">✕</button></div><div class="photo-card ar-34" data-slot="2025-15" onclick="handleClick('2025-15')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">남산타워 가을</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-15"></p><p class="cap-txt" id="cap-2025-15"></p></div></div><button class="del-btn" onclick="delP('2025-15',event)">✕</button></div><div class="photo-card ar-34" data-slot="2025-16" onclick="handleClick('2025-16')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">서울 전경</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-16"></p><p class="cap-txt" id="cap-2025-16"></p></div></div><button class="del-btn" onclick="delP('2025-16',event)">✕</button></div></div></div>
+  <div class="trip-block"><div class="trip-header"><div class="trip-dot" style="background:var(--pink)"></div><span class="trip-month">November</span><span class="trip-place">서울 충무로 · 수원역</span></div><div class="photo-grid pg-2"><div class="photo-card ar-34" data-slot="2025-17" onclick="handleClick('2025-17')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">충무로 골목</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-17"></p><p class="cap-txt" id="cap-2025-17"></p></div></div><button class="del-btn" onclick="delP('2025-17',event)">✕</button></div><div class="photo-card ar-34" data-slot="2025-18" onclick="handleClick('2025-18')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">수원역 저녁</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-18"></p><p class="cap-txt" id="cap-2025-18"></p></div></div><button class="del-btn" onclick="delP('2025-18',event)">✕</button></div></div></div>
+  <div class="trip-block"><div class="trip-header"><div class="trip-dot" style="background:var(--pink)"></div><span class="trip-month">December – January</span><span class="trip-place">도쿄 · 디즈니씨 · 츠키지 · 나리타</span></div><div class="photo-grid pg-feat"><div class="photo-card ar-23" data-slot="2025-19" onclick="handleClick('2025-19')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">디즈니씨</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-19"></p><p class="cap-txt" id="cap-2025-19"></p></div></div><button class="del-btn" onclick="delP('2025-19',event)">✕</button></div><div class="photo-card ar-34" data-slot="2025-20" onclick="handleClick('2025-20')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">츠키지 시장</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-20"></p><p class="cap-txt" id="cap-2025-20"></p></div></div><button class="del-btn" onclick="delP('2025-20',event)">✕</button></div><div class="photo-card ar-34" data-slot="2025-21" onclick="handleClick('2025-21')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">나리타</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2025-21"></p><p class="cap-txt" id="cap-2025-21"></p></div></div><button class="del-btn" onclick="delP('2025-21',event)">✕</button></div></div></div>
+</div></section>
 
 <div class="rail-connector"><div class="rc-inner"><div class="rc-track"></div><div class="rc-track2"></div><div class="rc-ties-wrap" id="ties4"></div></div><div class="station-badge">2026역 도착 ✨</div></div>
 
-<!-- ═══ 2026 ═══ -->
-<section class="chapter chapter-bg-2026" id="ch2026">
-  <div class="chapter-inner">
-    <div class="chapter-header border-2026" style="border-width:0 0 0 5px">
-      <div class="ch-left">
-        <p class="ch-num">Chapter V · 2026</p>
-        <p class="ch-year">2026</p>
-        <p class="ch-tag">still writing — 우리의 이야기는 계속된다</p>
-      </div>
-      <div class="ch-right bg-accent-2026">
-        <span class="ch-stamp accent-2026">탑승</span>
-        <div class="ch-count"><strong>2</strong>회 여행</div>
-      </div>
-    </div>
+<!-- 2026 -->
+<section class="chapter chapter-bg-2026" id="ch2026"><div class="chapter-inner">
+  <div class="chapter-header border-2026" style="border-width:0 0 0 5px"><div class="ch-left"><p class="ch-num">Chapter V · 2026</p><p class="ch-year">2026</p><p class="ch-tag">still writing — 우리의 이야기는 계속된다</p></div><div class="ch-right bg-accent-2026"><span class="ch-stamp accent-2026">탑승</span><div class="ch-count"><strong>2</strong>회 여행</div></div></div>
+  <div class="trip-block"><div class="trip-header"><div class="trip-dot" style="background:var(--purple)"></div><span class="trip-month">March</span><span class="trip-place">국립중앙박물관 · 미군기지 · 성수동 · 석촌호수</span></div><div class="photo-grid pg-feat-r"><div class="photo-card ar-34" data-slot="2026-0" onclick="handleClick('2026-0')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">국립중앙박물관</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2026-0"></p><p class="cap-txt" id="cap-2026-0"></p></div></div><button class="del-btn" onclick="delP('2026-0',event)">✕</button></div><div class="photo-card ar-34" data-slot="2026-1" onclick="handleClick('2026-1')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">성수동</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2026-1"></p><p class="cap-txt" id="cap-2026-1"></p></div></div><button class="del-btn" onclick="delP('2026-1',event)">✕</button></div><div class="photo-card ar-23" data-slot="2026-2" onclick="handleClick('2026-2')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">석촌호수 봄</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2026-2"></p><p class="cap-txt" id="cap-2026-2"></p></div></div><button class="del-btn" onclick="delP('2026-2',event)">✕</button></div></div></div>
+  <div class="trip-block"><div class="trip-header"><div class="trip-dot" style="background:var(--purple)"></div><span class="trip-month">June</span><span class="trip-place">다카야마 · 시라카와고</span></div><div class="photo-grid pg-feat"><div class="photo-card ar-23" data-slot="2026-3" onclick="handleClick('2026-3')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">시라카와고 마을</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2026-3"></p><p class="cap-txt" id="cap-2026-3"></p></div></div><button class="del-btn" onclick="delP('2026-3',event)">✕</button></div><div class="photo-card ar-34" data-slot="2026-4" onclick="handleClick('2026-4')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">다카야마 골목</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2026-4"></p><p class="cap-txt" id="cap-2026-4"></p></div></div><button class="del-btn" onclick="delP('2026-4',event)">✕</button></div><div class="photo-card ar-34" data-slot="2026-5" onclick="handleClick('2026-5')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">여름 합장촌</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2026-5"></p><p class="cap-txt" id="cap-2026-5"></p></div></div><button class="del-btn" onclick="delP('2026-5',event)">✕</button></div></div></div>
+</div></section>
 
-    <div class="trip-block">
-      <div class="trip-header"><div class="trip-dot" style="background:var(--purple)"></div><span class="trip-month">March</span><span class="trip-place">국립중앙박물관 · 미군기지 · 성수동 · 석촌호수</span></div>
-      <div class="photo-grid pg-feat-r">
-        <div class="photo-card ar-34" data-slot="2026-0" onclick="handleClick('2026-0')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">국립중앙박물관</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2026-0"></p><p class="cap-txt" id="cap-2026-0"></p></div></div><button class="del-btn" onclick="delP('2026-0',event)">✕</button></div>
-        <div class="photo-card ar-34" data-slot="2026-1" onclick="handleClick('2026-1')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">성수동</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2026-1"></p><p class="cap-txt" id="cap-2026-1"></p></div></div><button class="del-btn" onclick="delP('2026-1',event)">✕</button></div>
-        <div class="photo-card ar-23" data-slot="2026-2" onclick="handleClick('2026-2')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">석촌호수 봄</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2026-2"></p><p class="cap-txt" id="cap-2026-2"></p></div></div><button class="del-btn" onclick="delP('2026-2',event)">✕</button></div>
-      </div>
-    </div>
-
-    <div class="trip-block">
-      <div class="trip-header"><div class="trip-dot" style="background:var(--purple)"></div><span class="trip-month">June</span><span class="trip-place">다카야마 · 시라카와고</span></div>
-      <div class="photo-grid pg-feat">
-        <div class="photo-card ar-23" data-slot="2026-3" onclick="handleClick('2026-3')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">시라카와고 마을</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2026-3"></p><p class="cap-txt" id="cap-2026-3"></p></div></div><button class="del-btn" onclick="delP('2026-3',event)">✕</button></div>
-        <div class="photo-card ar-34" data-slot="2026-4" onclick="handleClick('2026-4')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">다카야마 골목</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2026-4"></p><p class="cap-txt" id="cap-2026-4"></p></div></div><button class="del-btn" onclick="delP('2026-4',event)">✕</button></div>
-        <div class="photo-card ar-34" data-slot="2026-5" onclick="handleClick('2026-5')"><div class="photo-inner"><div class="photo-ph"><div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">여름 합장촌</span></div><div class="photo-caption-bar"><p class="cap-loc" id="loc-2026-5"></p><p class="cap-txt" id="cap-2026-5"></p></div></div><button class="del-btn" onclick="delP('2026-5',event)">✕</button></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FINAL RAIL -->
 <div class="rail-connector" style="background:#f5f0ff"><div class="rc-inner"><div class="rc-track"></div><div class="rc-track2"></div><div class="rc-ties-wrap" id="ties5"></div></div><div class="station-badge" style="background:var(--purple);border-color:#5a3aaa;color:#fff">다음 역 · ∞</div></div>
 
-<!-- CLOSING -->
 <footer class="closing">
   <div class="closing-train">🚃</div>
   <p class="closing-quote">"어디를 가든, 네 옆자리가 내 자리였어."</p>
   <p class="closing-names">airi ♡ woogi</p>
-  <p class="closing-date">2022 — ∞ · 함께 달리는 중</p>
+  <p class="closing-date">2022.12.09 — ∞ · 함께 달리는 중</p>
 </footer>
 
 <input type="file" id="fileInput" accept="image/*">
@@ -557,39 +291,68 @@ input[type=file]{display:none}
 <div class="modal-bg" id="modal">
   <div class="modal-box">
     <p class="modal-title">사진 정보 입력</p>
-    <div class="modal-field">
-      <label class="modal-lbl">장소 · Location</label>
-      <input class="modal-inp" id="locInp" type="text" placeholder="예: 아사쿠사, 도쿄">
-    </div>
-    <div class="modal-field">
-      <label class="modal-lbl">한마디 · Caption</label>
-      <input class="modal-inp italic" id="capInp" type="text" placeholder="예: 우리가 처음 걸었던 그 골목">
-    </div>
-    <div class="modal-btns">
-      <button class="mbtn skip" onclick="closeModal()">건너뛰기</button>
-      <button class="mbtn save" onclick="saveCaption()">저장</button>
-    </div>
+    <div class="modal-field"><label class="modal-lbl">장소 · Location</label><input class="modal-inp" id="locInp" type="text" placeholder="예: 아사쿠사, 도쿄"></div>
+    <div class="modal-field"><label class="modal-lbl">한마디 · Caption</label><input class="modal-inp italic" id="capInp" type="text" placeholder="예: 우리가 처음 걸었던 그 골목"></div>
+    <div class="modal-btns"><button class="mbtn skip" onclick="closeModal()">건너뛰기</button><button class="mbtn save" onclick="saveCaption()">저장</button></div>
   </div>
 </div>
 
 <script>
-// D-DAY
-(function(){
+const CLOUD_NAME='vuscofrl';
+const UPLOAD_PRESET='airiwoogi_unsigned';
+const PW_HASH='d904181acc318a0a976cc77766751a1ee920f73ccfe7ec859c955717ac7aa629';
+
+async function sha256(str){
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+async function checkPw(){
+  const val=document.getElementById('pwInput').value;
+  const h=await sha256(val);
+  if(h===PW_HASH){
+    document.getElementById('lockScreen').style.display='none';
+    sessionStorage.setItem('aw_auth','1');
+    initPage();
+  } else {
+    document.getElementById('lockErr').textContent='비밀번호가 틀렸어요 💦';
+    document.getElementById('pwInput').value='';
+  }
+}
+
+function initPage(){
+  // D-DAY
   const start=new Date('2022-12-09'),today=new Date();
   const d=Math.floor((today-start)/86400000);
   const el=document.getElementById('ddayEl');
   if(el) el.innerHTML='함께한 지 <span>'+d.toLocaleString()+'</span>일째';
-})();
 
-// RAIL TIES
-function makeTies(id){
-  const el=document.getElementById(id);if(!el)return;
-  const n=Math.ceil(window.innerWidth/36)+6;
-  el.innerHTML=Array(n).fill('<div class="rc-tie"></div>').join('');
+  // RAIL TIES
+  ['ties0','ties1','ties2','ties3','ties4','ties5'].forEach(id=>{
+    const el=document.getElementById(id);if(!el)return;
+    const n=Math.ceil(window.innerWidth/36)+6;
+    el.innerHTML=Array(n).fill('<div class="rc-tie"></div>').join('');
+  });
+
+  // RESTORE photos from Cloudinary URLs stored in localStorage
+  document.querySelectorAll('[data-slot]').forEach(p=>{
+    const slot=p.dataset.slot;
+    try{
+      const url=localStorage.getItem('cld_'+slot);
+      const meta=JSON.parse(localStorage.getItem('m_'+slot)||'null');
+      if(url) restorePhoto(p,slot,url,meta);
+    }catch(e){}
+  });
 }
-['heroTies','ties0','ties1','ties2','ties3','ties4','ties5'].forEach(makeTies);
 
-// NAV
+// Check auth on load
+window.addEventListener('DOMContentLoaded',()=>{
+  if(sessionStorage.getItem('aw_auth')==='1'){
+    document.getElementById('lockScreen').style.display='none';
+    initPage();
+  }
+});
+
 function go(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'})}
 
 // MUSIC
@@ -609,22 +372,70 @@ function handleClick(slot){
   curSlot=slot;
   document.getElementById('fileInput').click();
 }
+
 document.getElementById('fileInput').addEventListener('change',function(e){
   const f=e.target.files[0];if(!f||!curSlot)return;
-  const r=new FileReader();
-  r.onload=ev=>setPhoto(curSlot,ev.target.result);
-  r.readAsDataURL(f);this.value='';
+  uploadToCloudinary(curSlot,f);
+  this.value='';
 });
 
-function setPhoto(slot,src){
-  const p=document.querySelector('[data-slot="'+slot+'"]');if(!p)return;
-  const ph=p.querySelector('.photo-ph');
+async function uploadToCloudinary(slot,file){
+  const poster=document.querySelector('[data-slot="'+slot+'"]');
+  if(!poster)return;
+
+  // Show progress
+  const prog=document.createElement('div');
+  prog.className='upload-progress';
+  prog.innerHTML='<div class="progress-bar-wrap"><div class="progress-bar" id="pb_'+slot+'"></div></div><p class="progress-txt">업로드 중...</p>';
+  poster.querySelector('.photo-inner').appendChild(prog);
+
+  const fd=new FormData();
+  fd.append('file',file);
+  fd.append('upload_preset',UPLOAD_PRESET);
+  fd.append('folder','airiwoogi');
+  fd.append('public_id','slot_'+slot+'_'+Date.now());
+
+  try{
+    const xhr=new XMLHttpRequest();
+    xhr.open('POST','https://api.cloudinary.com/v1_1/'+CLOUD_NAME+'/image/upload');
+    xhr.upload.onprogress=ev=>{
+      if(ev.lengthComputable){
+        const pct=Math.round(ev.loaded/ev.total*100);
+        const pb=document.getElementById('pb_'+slot);
+        if(pb) pb.style.width=pct+'%';
+      }
+    };
+    xhr.onload=function(){
+      prog.remove();
+      if(xhr.status===200){
+        const res=JSON.parse(xhr.responseText);
+        const url=res.secure_url;
+        localStorage.setItem('cld_'+slot,url);
+        restorePhoto(poster,slot,url,null);
+        openModal(slot);
+      } else {
+        alert('업로드 실패. 다시 시도해주세요.');
+      }
+    };
+    xhr.onerror=()=>{prog.remove();alert('네트워크 오류. 다시 시도해주세요.');};
+    xhr.send(fd);
+  }catch(e){prog.remove();alert('오류가 발생했어요: '+e.message);}
+}
+
+function restorePhoto(poster,slot,url,meta){
+  const ph=poster.querySelector('.photo-ph');
   const img=document.createElement('img');
-  img.className='photo-img';img.src=src;img.alt='';
-  const inner=p.querySelector('.photo-inner');
-  inner.insertBefore(img,ph);if(ph)ph.remove();
-  try{localStorage.setItem('p_'+slot,src);}catch(e){}
-  openModal(slot);
+  img.className='photo-img';img.src=url;img.alt='';
+  poster.querySelector('.photo-inner').insertBefore(img,ph);
+  if(ph)ph.remove();
+  if(meta){
+    poster.dataset.location=meta.loc||'';
+    poster.dataset.caption=meta.cap||'';
+    const l=document.getElementById('loc-'+slot);
+    const c=document.getElementById('cap-'+slot);
+    if(l)l.textContent=meta.loc||'';
+    if(c)c.textContent=meta.cap||'';
+  }
 }
 
 // MODAL
@@ -669,31 +480,8 @@ function delP(slot,e){
   ph.setAttribute('onclick',"handleClick('"+slot+"')");
   ph.innerHTML='<div class="ph-plus">+</div><span class="ph-lbl">Add photo</span><span class="ph-hint">'+(hints[slot]||'')+'</span>';
   p.querySelector('.photo-inner').insertBefore(ph,p.querySelector('.photo-caption-bar'));
-  try{localStorage.removeItem('p_'+slot);localStorage.removeItem('m_'+slot);}catch(e){}
+  try{localStorage.removeItem('cld_'+slot);localStorage.removeItem('m_'+slot);}catch(e){}
 }
-
-// RESTORE
-window.addEventListener('DOMContentLoaded',()=>{
-  document.querySelectorAll('[data-slot]').forEach(p=>{
-    const slot=p.dataset.slot;
-    try{
-      const src=localStorage.getItem('p_'+slot);
-      const meta=JSON.parse(localStorage.getItem('m_'+slot)||'null');
-      if(src){
-        const ph=p.querySelector('.photo-ph');
-        const img=document.createElement('img');
-        img.className='photo-img';img.src=src;img.alt='';
-        p.querySelector('.photo-inner').insertBefore(img,ph);
-        if(ph)ph.remove();
-        if(meta){
-          p.dataset.location=meta.loc||'';p.dataset.caption=meta.cap||'';
-          const l=document.getElementById('loc-'+slot),c=document.getElementById('cap-'+slot);
-          if(l)l.textContent=meta.loc||'';if(c)c.textContent=meta.cap||'';
-        }
-      }
-    }catch(e){}
-  });
-});
 </script>
 </body>
 </html>

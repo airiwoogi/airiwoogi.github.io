@@ -190,7 +190,8 @@ input[type=file]{display:none}
 </div>
 
 <button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="배경음악">♪</button>
-<audio id="bgAudio" loop><source src="https://cdn.pixabay.com/audio/2023/06/22/audio_3c2e3e9df1.mp3" type="audio/mpeg"></audio>
+<div id="ytPlayer" style="position:fixed;top:-9999px;left:-9999px;width:1px;height:1px;pointer-events:none;z-index:-1"></div>
+<div id="ytApi"></div>
 
 <!-- HERO -->
 <section class="hero">
@@ -355,12 +356,26 @@ window.addEventListener('DOMContentLoaded',()=>{
 
 function go(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'})}
 
-// MUSIC
-let playing=false;
+// MUSIC - YouTube IFrame API
+let ytPlayer=null,playing=false,ytReady=false;
+function onYouTubeIframeAPIReady(){
+  ytReady=true;
+  ytPlayer=new YT.Player('ytPlayer',{
+    videoId:'_g8GMN9Rt3I',
+    playerVars:{autoplay:0,loop:1,playlist:'_g8GMN9Rt3I',controls:0,disablekb:1,fs:0,modestbranding:1},
+    events:{onReady:function(){}}
+  });
+}
+(function(){
+  const s=document.createElement('script');
+  s.src='https://www.youtube.com/iframe_api';
+  document.head.appendChild(s);
+})();
 function toggleMusic(){
-  const a=document.getElementById('bgAudio'),b=document.getElementById('musicBtn');
-  if(playing){a.pause();b.classList.remove('playing');b.textContent='♪';}
-  else{a.play().catch(()=>{});b.classList.add('playing');b.textContent='♫';}
+  const b=document.getElementById('musicBtn');
+  if(!ytPlayer||!ytReady){b.textContent='⏳';setTimeout(()=>toggleMusic(),800);return;}
+  if(playing){ytPlayer.pauseVideo();b.classList.remove('playing');b.textContent='♪';}
+  else{ytPlayer.playVideo();b.classList.add('playing');b.textContent='♫';}
   playing=!playing;
 }
 
